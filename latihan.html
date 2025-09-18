@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menghitung Luas Bangun Dafar</title>
+  </head>
+  <body>
+    <h2>Menghitung Luas Bangun Datar</h2>
+    <div id="output"></div>
+
+    <script>
+      //Fungsi
+      let panjang = 10;
+      let lebar = 5;
+      let sisi = 7;
+      let alas = 6;
+      let tinggi = 8;
+
+      // Luas persegi panjang
+      //Rumus: panjang * lebar
+      function luasPersegiPanjang(panjang, lebar) {
+        return panjang * lebar;
+      }
+
+      //Luas bujur sangkar
+      //Rumus: sisi * sisi
+      function luasBujurSangkar(sisi) {
+        return sisi * sisi;
+      }
+
+      //Luas segitiga
+      //Rumus: 1/2 * alas * tinggi
+      function luasSegitiga(alas, tinggi) {
+        return 0.5 * alas * tinggi;
+      }
+
+      //Menampilkan ke browser
+      document.getElementById("output").innerHTML = `
+      <p>Luas Persegi Panjang (${panjang} x ${lebar}) = ${luasPersegiPanjang(
+        panjang,
+        lebar
+      )}</p>
+      <p>Luas Bujur Sangkar (sisi ${sisi}) = ${luasBujurSangkar(sisi)}</p>
+      <p>Luas Segitiga (alas ${alas}, tinggi ${tinggi}) = ${luasSegitiga(
+        alas,
+        tinggi
+      )}</p>
+    `;
+    </script>
+  </body>
+</html>
