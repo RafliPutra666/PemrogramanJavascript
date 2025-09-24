@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Produk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 20px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #output {
+      display: none;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Manajemen Produk</h2>
+    <button id="btnTampil">Tampilkan Produk</button>
+    <button id="btnTambah">Tambah Produk</button>
+    <button id="btnHapus">Hapus Produk</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    let produkList = [
+      { id: 1, nama: "Laptop", harga: 12000000 },
+      { id: 2, nama: "Smartphone", harga: 5000000 },
+      { id: 3, nama: "Headset", harga: 350000 },
+      { id: 4, nama: "Keyboard", harga: 450000 },
+      { id: 5, nama: "Mouse", harga: 150000 }
+    ];
+
+    function tambahProduk(id, nama, harga) {
+      const produkBaru = { id, nama, harga };
+      produkList = [...produkList, produkBaru];
+    }
+
+    function hapusProduk() {
+      if (produkList.length === 0) return;
+      let maxId = Math.max(...produkList.map(p => p.id));
+      produkList = produkList.filter(p => p.id !== maxId);
+    }
+
+    function tampilkanProduk() {
+      const output = document.getElementById("output");
+      output.style.display = "block"; 
+
+      let table = `
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Produk</th>
+              <th>Harga</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      produkList.forEach(({ id, nama, harga }) => {
+        table += `
+          <tr>
+            <td>${id}</td>
+            <td>${nama}</td>
+            <td>Rp${harga.toLocaleString("id-ID")}</td>
+          </tr>
+        `;
+      });
+
+      table += "</tbody></table>";
+      output.innerHTML = table;
+    }
+
+    document.getElementById("btnTampil").addEventListener("click", tampilkanProduk);
+
+    document.getElementById("btnTambah").addEventListener("click", () => {
+      let newId = produkList.length > 0 ? Math.max(...produkList.map(p => p.id)) + 1 : 1;
+      tambahProduk(newId, "Produk " + newId, 1000000 * newId);
+      tampilkanProduk();
+    });
+
+    document.getElementById("btnHapus").addEventListener("click", () => {
+      hapusProduk();
+      tampilkanProduk();
+    });
+  </script>
+</body>
+</html>
